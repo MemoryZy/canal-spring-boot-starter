@@ -15,6 +15,8 @@ import java.math.BigDecimal;
 import java.nio.charset.StandardCharsets;
 import java.sql.Types;
 import java.text.ParseException;
+import java.time.LocalDateTime;
+import java.time.ZoneId;
 import java.util.*;
 import java.util.function.Predicate;
 import java.util.regex.Matcher;
@@ -145,12 +147,14 @@ class GeneralUtil {
                 result = Short.valueOf(value);
                 break;
             case Types.TINYINT:
-                result = Byte.valueOf(value);
+                // result = Byte.valueOf(value);
+                result = Integer.valueOf(value);
                 break;
             case Types.DATE:
             case Types.TIME:
             case Types.TIMESTAMP:
-                result = DateUtils.parseDate(value.trim(), PARSE_PATTERNS);
+                // result = DateUtils.parseDate(value.trim(), PARSE_PATTERNS);
+                result = dateToLocalDateTime(DateUtils.parseDate(value.trim(), PARSE_PATTERNS));
                 break;
             case Types.BINARY:
             case Types.VARBINARY:
@@ -208,5 +212,16 @@ class GeneralUtil {
         return sb.toString();
     }
 
-
+    /**
+     * 将 java.util.Date 转换为 java.time.LocalDateTime
+     * 使用系统默认时区
+     */
+    public static LocalDateTime dateToLocalDateTime(Date date) {
+        if (date == null) {
+            return null;
+        }
+        return date.toInstant()
+                .atZone(ZoneId.systemDefault())
+                .toLocalDateTime();
+    }
 }
