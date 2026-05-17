@@ -11,6 +11,7 @@ import org.apache.commons.lang3.StringUtils;
 import org.apache.commons.lang3.exception.ExceptionUtils;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+import org.springframework.beans.factory.DisposableBean;
 import org.springframework.context.ApplicationListener;
 import org.springframework.context.annotation.DependsOn;
 
@@ -22,7 +23,7 @@ import java.util.Objects;
  * @since 2022/9/9
  */
 @DependsOn("canalConnector")
-public class MessageHandler extends CanalMonitorCollectHandler implements CanalAction, ApplicationListener<SpringListenerEvent> {
+public class MessageHandler extends CanalMonitorCollectHandler implements CanalAction, ApplicationListener<SpringListenerEvent>, DisposableBean {
 
     private final Logger log = LoggerFactory.getLogger(MessageHandler.class);
 
@@ -55,7 +56,6 @@ public class MessageHandler extends CanalMonitorCollectHandler implements CanalA
 
     @Override
     public void onApplicationEvent(SpringListenerEvent springListenerEvent) {
-        log.info("项目启动成功，开始消费Canal数据...");
         // 事件触发
         start();
     }
@@ -135,4 +135,8 @@ public class MessageHandler extends CanalMonitorCollectHandler implements CanalA
         }
     }
 
+    @Override
+    public void destroy() throws Exception {
+        stop();
+    }
 }
