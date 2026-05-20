@@ -1,4 +1,4 @@
-package cn.ricardo.canal.callback;
+package cn.memoryzy.canal.callback;
 
 import com.alibaba.otter.canal.protocol.CanalEntry;
 
@@ -6,7 +6,7 @@ import java.util.List;
 import java.util.Objects;
 
 /**
- * @author wcp
+ * @author Memory
  * @since 2022/9/10
  */
 abstract class AbstractCallbackHandler {

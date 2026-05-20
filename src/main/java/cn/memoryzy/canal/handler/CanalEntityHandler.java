@@ -1,9 +1,9 @@
-package cn.ricardo.canal.handler;
+package cn.memoryzy.canal.handler;
 
-import cn.ricardo.canal.annotation.CanalMonitor;
+import cn.memoryzy.canal.annotation.CanalMonitor;
 
 /**
- * @author wcp
+ * @author Memory
  * @since 2022/9/10
  */
 public interface CanalEntityHandler<E> {

@@ -1,8 +1,7 @@
-package cn.ricardo.canal.handler;
+package cn.memoryzy.canal.handler;
 
-import cn.ricardo.canal.callback.CanalEntityCallBackHandler;
-import cn.ricardo.canal.event.SpringListenerEvent;
-import cn.ricardo.canal.properties.CanalProperties;
+import cn.memoryzy.canal.callback.CanalEntityCallBackHandler;
+import cn.memoryzy.canal.properties.CanalProperties;
 import com.alibaba.otter.canal.client.CanalConnector;
 import com.alibaba.otter.canal.protocol.CanalEntry;
 import com.alibaba.otter.canal.protocol.Message;
@@ -12,18 +11,19 @@ import org.apache.commons.lang3.exception.ExceptionUtils;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.DisposableBean;
-import org.springframework.context.ApplicationListener;
+import org.springframework.boot.ApplicationArguments;
+import org.springframework.boot.ApplicationRunner;
 import org.springframework.context.annotation.DependsOn;
 
 import java.util.List;
 import java.util.Objects;
 
 /**
- * @author wcp
+ * @author Memory
  * @since 2022/9/9
  */
 @DependsOn("canalConnector")
-public class MessageHandler extends CanalMonitorCollectHandler implements CanalAction, ApplicationListener<SpringListenerEvent>, DisposableBean {
+public class MessageHandler extends CanalMonitorCollectHandler implements CanalAction, ApplicationRunner, DisposableBean {
 
     private final Logger log = LoggerFactory.getLogger(MessageHandler.class);
 
@@ -55,7 +55,7 @@ public class MessageHandler extends CanalMonitorCollectHandler implements CanalA
     }
 
     @Override
-    public void onApplicationEvent(SpringListenerEvent springListenerEvent) {
+    public void run(ApplicationArguments args) throws Exception {
         // 事件触发
         start();
     }
@@ -80,7 +80,6 @@ public class MessageHandler extends CanalMonitorCollectHandler implements CanalA
             // 中断线程
             this.runner.interrupt();
         }
-        // TODO 结束后，是否需要断开 connector
         canalConnector.disconnect();
     }
 
@@ -139,4 +138,5 @@ public class MessageHandler extends CanalMonitorCollectHandler implements CanalA
     public void destroy() throws Exception {
         stop();
     }
+
 }

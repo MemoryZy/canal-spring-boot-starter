@@ -1,7 +1,7 @@
-package cn.ricardo.canal.callback;
+package cn.memoryzy.canal.callback;
 
-import cn.ricardo.canal.enums.OperateEnum;
-import cn.ricardo.canal.handler.CanalEntityHandler;
+import cn.memoryzy.canal.enums.OperateEnum;
+import cn.memoryzy.canal.handler.CanalEntityHandler;
 import com.alibaba.otter.canal.protocol.CanalEntry;
 import org.apache.commons.lang3.StringUtils;
 import org.apache.commons.lang3.exception.ExceptionUtils;
@@ -19,7 +19,7 @@ import java.util.regex.Pattern;
 /**
  * 回调处理类，实现调用方法
  *
- * @author wcp
+ * @author Memory
  * @since 2022/9/10
  */
 public class CanalEntityCallBackHandler extends AbstractCallbackHandler {

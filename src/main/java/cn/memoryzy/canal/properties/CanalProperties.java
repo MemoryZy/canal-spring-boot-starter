@@ -1,9 +1,9 @@
-package cn.ricardo.canal.properties;
+package cn.memoryzy.canal.properties;
 
 import org.springframework.boot.context.properties.ConfigurationProperties;
 
 /**
- * @author wcp
+ * @author Memory
  * @since 2022/9/9
  */
 @ConfigurationProperties(prefix = "canal")

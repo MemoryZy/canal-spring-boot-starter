@@ -1,9 +1,9 @@
-package cn.ricardo.canal.handler;
+package cn.memoryzy.canal.handler;
 
 /**
  * Canal线程监听开始、关闭
  *
- * @author wcp
+ * @author Memory
  * @since 2022/9/9
  */
 public interface CanalAction {

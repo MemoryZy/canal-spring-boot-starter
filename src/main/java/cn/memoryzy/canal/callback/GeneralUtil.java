@@ -1,6 +1,6 @@
-package cn.ricardo.canal.callback;
+package cn.memoryzy.canal.callback;
 
-import cn.ricardo.canal.handler.CanalEntityHandler;
+import cn.memoryzy.canal.handler.CanalEntityHandler;
 import org.apache.commons.lang3.StringUtils;
 import org.apache.commons.lang3.time.DateUtils;
 import org.springframework.util.CollectionUtils;
@@ -26,7 +26,7 @@ import java.util.stream.Collectors;
 /**
  * 内部使用工具，用来进行反射等通用操作
  *
- * @author wcp
+ * @author Memory
  * @since 2022/9/11
  */
 class GeneralUtil {

@@ -1,11 +1,12 @@
-package cn.ricardo.canal.handler;
+package cn.memoryzy.canal.handler;
 
-import cn.ricardo.canal.annotation.CanalMonitor;
-import cn.ricardo.canal.callback.CanalEntityCallBackHandler;
+import cn.memoryzy.canal.annotation.CanalMonitor;
+import cn.memoryzy.canal.callback.CanalEntityCallBackHandler;
 import org.apache.commons.lang3.StringUtils;
 import org.springframework.beans.BeansException;
 import org.springframework.beans.factory.config.BeanPostProcessor;
 import org.springframework.core.annotation.AnnotationUtils;
+import org.springframework.lang.NonNull;
 
 import java.util.Objects;
 import java.util.concurrent.ConcurrentHashMap;
@@ -13,7 +14,7 @@ import java.util.concurrent.ConcurrentHashMap;
 /**
  * 统计所有声明监视器注解的类
  *
- * @author wcp
+ * @author Memory
  * @since 2022/9/9
  */
 public class CanalMonitorCollectHandler implements BeanPostProcessor {
@@ -21,11 +22,12 @@ public class CanalMonitorCollectHandler implements BeanPostProcessor {
     protected final ConcurrentHashMap<String, CanalEntityCallBackHandler> map = new ConcurrentHashMap<>();
 
     @Override
-    public Object postProcessAfterInitialization(Object bean, String beanName) throws BeansException {
+    public Object postProcessAfterInitialization(Object bean, @NonNull String beanName) throws BeansException {
         CanalMonitor canalMonitor = AnnotationUtils.findAnnotation(bean.getClass(), CanalMonitor.class);
         // 加了监听注解并且实现接口的类
-        if (Objects.nonNull(canalMonitor) && bean instanceof CanalEntityHandler)
-            collectInfo(canalMonitor, bean);
+        if (Objects.nonNull(canalMonitor) && bean instanceof CanalEntityHandler){
+            collectHandler(canalMonitor, bean);
+        }
 
         return bean;
     }
@@ -36,7 +38,7 @@ public class CanalMonitorCollectHandler implements BeanPostProcessor {
      * @param canalMonitor 监听注解
      * @param bean         监听对象
      */
-    private void collectInfo(CanalMonitor canalMonitor, Object bean) {
+    private void collectHandler(CanalMonitor canalMonitor, Object bean) {
         String databaseName = canalMonitor.databaseName();
         String tableName = canalMonitor.tableName();
         if (StringUtils.isBlank(databaseName) || StringUtils.isBlank(tableName))

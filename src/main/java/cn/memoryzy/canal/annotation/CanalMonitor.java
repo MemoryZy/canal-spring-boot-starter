@@ -1,11 +1,11 @@
-package cn.ricardo.canal.annotation;
+package cn.memoryzy.canal.annotation;
 
 import java.lang.annotation.*;
 
 /**
  * 监听注解
  *
- * @author wcp
+ * @author Memory
  * @since 2022/9/9
  */
 @Target(ElementType.TYPE)

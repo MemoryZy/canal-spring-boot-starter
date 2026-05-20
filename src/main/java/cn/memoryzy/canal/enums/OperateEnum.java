@@ -1,7 +1,7 @@
-package cn.ricardo.canal.enums;
+package cn.memoryzy.canal.enums;
 
 /**
- * @author wcp
+ * @author Memory
  * @since 2022/9/11
  */
 public enum OperateEnum {

@@ -1,12 +1,10 @@
-package cn.ricardo.canal.autoconfiguration;
+package cn.memoryzy.canal.autoconfiguration;
 
-import cn.ricardo.canal.event.SpringListenerEvent;
-import cn.ricardo.canal.handler.CanalMonitorCollectHandler;
-import cn.ricardo.canal.handler.MessageHandler;
-import cn.ricardo.canal.properties.CanalProperties;
+import cn.memoryzy.canal.handler.CanalMonitorCollectHandler;
+import cn.memoryzy.canal.handler.MessageHandler;
+import cn.memoryzy.canal.properties.CanalProperties;
 import com.alibaba.otter.canal.client.CanalConnector;
 import com.alibaba.otter.canal.client.CanalConnectors;
-import org.springframework.boot.autoconfigure.condition.ConditionalOnBean;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnClass;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
 import org.springframework.boot.context.properties.EnableConfigurationProperties;
@@ -17,19 +15,18 @@ import org.springframework.context.annotation.Import;
 import java.net.InetSocketAddress;
 
 /**
- * @author wcp
+ * @author Memory
  * @since 2022/9/9
  */
 @Configuration
 // 判断有无引入原生Canal包
 @ConditionalOnClass(CanalConnector.class)
-// 判断 @EnableCanalClient 注解有无启用
-@ConditionalOnBean(CanalMonitorCollectHandler.class)
 // 判断配置文件内有无 canal.host及port，有才创建此bean
 @ConditionalOnProperty(prefix = "canal", name = {"host", "port"})
 // 启用该配置文件
 @EnableConfigurationProperties(CanalProperties.class)
-@Import({SpringListenerEvent.class, MessageHandler.class})
+// 导入核心类
+@Import({CanalMonitorCollectHandler.class, MessageHandler.class})
 public class CanalAutoConfiguration {
 
     private final CanalProperties canalProperties;
